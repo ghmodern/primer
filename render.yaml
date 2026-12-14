@@ -2,23 +2,31 @@ services:
   - type: web
     name: primer
     runtime: node
-    autoDeploy: false  # Only deploy via "Deploy to Render" button, not on every push
+    plan: standard
+    region: frankfurt
+    autoDeploy: false
     buildCommand: npm install && npm run build
     startCommand: npm start
+    disk:
+      name: primer-data
+      mountPath: /var/data
+      sizeGB: 10
     envVars:
       - key: NODE_ENV
         value: production
+      - key: STORAGE_ROOT_PATH
+        value: /var/data
       - key: OPENAI_API_KEY
-        sync: false  # User must provide during deployment
+        sync: false
       - key: GOOGLE_CLIENT_ID
-        sync: false  # User must provide during deployment
+        sync: false
       - key: GOOGLE_CLIENT_SECRET
-        sync: false  # User must provide during deployment
+        sync: false
       - key: NEXTAUTH_SECRET
-        generateValue: true  # Auto-generate random secret
+        generateValue: true
       - key: NEXTAUTH_URL
-        sync: false  # User must set after deployment (e.g., https://your-app.onrender.com)
-      - key: ANTHROPIC_API_KEY
-        sync: false  # Optional
+        sync: false
       - key: USER_ROLE_MAPPINGS
-        sync: false  # Optional
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
